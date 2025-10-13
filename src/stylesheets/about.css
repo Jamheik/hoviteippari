@@ -1,0 +1,23 @@
+.about {
+  max-width: 1000px;
+  margin: 48px auto;
+  padding: 0 16px;
+  scroll-margin-top: 96px; /* offset for sticky navbar */
+}
+
+.about-title {
+  text-align: center;
+  margin: 0 0 16px;
+  font-size: clamp(28px, 3.5vw, 42px);
+}
+
+.about-content {
+  display: grid;
+  gap: 12px;
+  color: var(--color-text);
+}
+
+.about-content p {
+  margin: 0;
+  line-height: 1.7;
+}

@@ -1,0 +1,12 @@
+:root {
+  /* Hoviteippari – Väripaletti */
+  --color-bg: #1d1d1d; /* Tumma tausta */
+  --color-header-bg: #111111; /* Header/Footer tausta */
+  --color-surface: #1a1a1a; /* Kortit / sisältölaatikot */
+  --color-primary: #3cb44a; /* Brändivihreä */
+  --color-primary-hover: #36923f; /* Hover-vihreä */
+  --color-text: #ffffff; /* Pääteksti */
+  --color-muted: #b3b3b3; /* Toissijainen teksti */
+  --color-border: #e0e0e0; /* Hopea/vaaleaharmaa */
+  --color-accent-gold: #d4af37; /* Kulta (valinnainen) */
+}
