@@ -1,0 +1,18 @@
+{
+  "files": {
+    "main.css": "/static/css/main.88cd6720.css",
+    "main.js": "/static/js/main.b887f76c.js",
+    "static/media/kauto.jpg": "/static/media/kauto.73fd6ec24bc85191ecc5.jpg",
+    "static/media/car.jpg": "/static/media/car.1f17520ee4c622e16d23.jpg",
+    "static/media/logo_no_bg.png": "/static/media/logo_no_bg.89e060038161c8b19d27.png",
+    "static/media/house.jpg": "/static/media/house.db85eb89c07963ade738.jpg",
+    "static/media/car2.jpg": "/static/media/car2.76c9bedcbb2d8c85e3f4.jpg",
+    "index.html": "/index.html",
+    "main.88cd6720.css.map": "/static/css/main.88cd6720.css.map",
+    "main.b887f76c.js.map": "/static/js/main.b887f76c.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.88cd6720.css",
+    "static/js/main.b887f76c.js"
+  ]
+}
