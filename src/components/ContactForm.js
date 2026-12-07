@@ -1,82 +1,139 @@
 import React, { useState } from "react";
 import "../stylesheets/contact.css";
+import {
+  EMAIL,
+  PHONE_DISPLAY,
+  PHONE_HREF,
+  INSTAGRAM,
+  FACEBOOK,
+  SERVICES,
+} from "../site";
+import { PhoneIcon, MailIcon, InstagramIcon, FacebookIcon } from "./Icons";
+
+const OTHER = "Jokin muu";
 
 const ContactForm = () => {
-  const [form, setForm] = useState({ name: "", email: "", message: "" });
-  const [status, setStatus] = useState("idle");
+  const [form, setForm] = useState({
+    name: "",
+    phone: "",
+    topic: SERVICES[0].title,
+    message: "",
+  });
+  const [opened, setOpened] = useState(false);
 
   const onChange = (e) => {
     const { name, value } = e.target;
     setForm((prev) => ({ ...prev, [name]: value }));
   };
 
+  // Sivulla ei ole palvelinta, joten viesti avataan kävijän omaan
+  // sähköpostiohjelmaan valmiiksi täytettynä.
   const onSubmit = (e) => {
     e.preventDefault();
-    setStatus("submitted");
+    const subject = `Tarjouspyyntö: ${form.topic}`;
+    const lines = [form.message.trim(), "", form.name.trim()];
+    if (form.phone.trim()) lines.push(`Puh. ${form.phone.trim()}`);
+    window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(
+      subject
+    )}&body=${encodeURIComponent(lines.join("\n"))}`;
+    setOpened(true);
   };
 
   return (
-    <section
-      id="yhteys"
-      className="contact-section"
-      aria-labelledby="contact-title"
-    >
-      <div className="contact-card">
-        <h2 id="contact-title" className="contact-title">
-          Ota yhteyttä
-        </h2>
-        <form className="contact-form" onSubmit={onSubmit} noValidate>
-          <label className="contact-label" htmlFor="name">
-            Nimi
-          </label>
-          <input
-            id="name"
-            name="name"
-            type="text"
-            className="contact-input"
-            placeholder="Etu- ja sukunimi"
-            value={form.name}
-            onChange={onChange}
-            required
-          />
+    <section id="yhteys" className="contact" aria-labelledby="contact-title">
+      <div className="contact-inner wrap">
+        <div className="contact-info">
+          <h2 id="contact-title" className="section-title">
+            Pyydä tarjous
+          </h2>
+          <p className="contact-lead">
+            Kerro, mitä haluat teipata. Kuva kohteesta ja arvio mitoista
+            nopeuttavat tarjouksen tekemistä.
+          </p>
+          <ul className="contact-list">
+            <li>
+              <a href={PHONE_HREF}>
+                <PhoneIcon /> {PHONE_DISPLAY}
+              </a>
+            </li>
+            <li>
+              <a href={`mailto:${EMAIL}`}>
+                <MailIcon /> {EMAIL}
+              </a>
+            </li>
+            <li>
+              <a href={INSTAGRAM} target="_blank" rel="noopener noreferrer">
+                <InstagramIcon /> Instagram
+              </a>
+            </li>
+            <li>
+              <a href={FACEBOOK} target="_blank" rel="noopener noreferrer">
+                <FacebookIcon /> Facebook
+              </a>
+            </li>
+          </ul>
+        </div>
 
-          <label className="contact-label" htmlFor="email">
-            Sähköposti
-          </label>
-          <input
-            id="email"
-            name="email"
-            type="email"
-            className="contact-input"
-            placeholder="nimi@yritys.fi"
-            value={form.email}
-            onChange={onChange}
-            required
-          />
+        <form className="contact-form" onSubmit={onSubmit}>
+          <div className="field">
+            <label htmlFor="name">Nimi</label>
+            <input
+              id="name"
+              name="name"
+              type="text"
+              autoComplete="name"
+              value={form.name}
+              onChange={onChange}
+              required
+            />
+          </div>
 
-          <label className="contact-label" htmlFor="message">
-            Viesti
-          </label>
-          <textarea
-            id="message"
-            name="message"
-            className="contact-textarea"
-            rows={8}
-            placeholder="Kirjoita viesti..."
-            value={form.message}
-            onChange={onChange}
-            required
-          />
+          <div className="field">
+            <label htmlFor="phone">
+              Puhelinnumero <span className="field-optional">(vapaaehtoinen)</span>
+            </label>
+            <input
+              id="phone"
+              name="phone"
+              type="tel"
+              autoComplete="tel"
+              value={form.phone}
+              onChange={onChange}
+            />
+          </div>
 
-          <button type="submit" className="contact-submit">
-            Lähetä
-          </button>
+          <div className="field field-wide">
+            <label htmlFor="topic">Mitä teipataan?</label>
+            <select id="topic" name="topic" value={form.topic} onChange={onChange}>
+              {SERVICES.map((s) => (
+                <option key={s.title}>{s.title}</option>
+              ))}
+              <option>{OTHER}</option>
+            </select>
+          </div>
 
-          {status === "submitted" && (
-            <p className="contact-success" role="status">
-              Kiitos viestistä! Otamme yhteyttä pian.
+          <div className="field field-wide">
+            <label htmlFor="message">Viesti</label>
+            <textarea
+              id="message"
+              name="message"
+              rows={6}
+              value={form.message}
+              onChange={onChange}
+              required
+            />
+          </div>
+
+          <div className="field-wide contact-submit-row">
+            <button type="submit" className="btn btn-on-paper">
+              Avaa viesti sähköpostissa
+            </button>
+            <p className="contact-note" role="status">
+              {opened
+                ? `Viesti avattiin sähköpostiohjelmaasi – lähetä se sieltä. Jos mitään ei auennut, kirjoita suoraan osoitteeseen ${EMAIL}.`
+                : "Viesti aukeaa omaan sähköpostiohjelmaasi valmiiksi täytettynä."}
             </p>
-          )}
+          </div>
         </form>
       </div>
     </section>

@@ -1,22 +1,16 @@
 import React, { useEffect, useState } from "react";
-import { FaArrowUp } from "react-icons/fa";
+import { ArrowUpIcon } from "./Icons";
 import "../stylesheets/scrolltop.css";
 
 const ScrollTop = () => {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => {
-      setVisible(window.scrollY > 300);
-    };
+    const onScroll = () => setVisible(window.scrollY > 600);
     onScroll();
-    window.addEventListener("scroll", onScroll);
+    window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
-
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  };
 
   if (!visible) return null;
 
@@ -24,9 +18,9 @@ const ScrollTop = () => {
     <button
       className="scrolltop"
       aria-label="Takaisin ylös"
-      onClick={scrollToTop}
+      onClick={() => window.scrollTo({ top: 0 })}
     >
-      <FaArrowUp />
+      <ArrowUpIcon />
     </button>
   );
 };

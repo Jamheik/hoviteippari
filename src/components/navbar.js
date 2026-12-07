@@ -1,95 +1,59 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import "../stylesheets/navbar.css";
-import { FaInstagram, FaFacebook, FaBars, FaTimes } from "react-icons/fa";
+import crown from "../photos/crown.png";
+import { MenuIcon, CloseIcon } from "./Icons";
+
+const links = [
+  { href: "#palvelut", label: "Palvelut" },
+  { href: "#galleria", label: "Galleria" },
+  { href: "#tietoa", label: "Tietoa" },
+];
 
 const Navbar = () => {
   const [open, setOpen] = useState(false);
-  const toggle = () => setOpen((v) => !v);
   const close = () => setOpen(false);
 
+  useEffect(() => {
+    if (!open) return undefined;
+    const onKey = (e) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
+
   return (
-    <nav className="navbar">
-      <div className="navbar-logo">
-        <img src={require("../photos/logo_no_bg.png")} alt="Logo" height="80" />
-      </div>
-      <div className="navbar-buttons">
-        <a className="navbar-btn" href="#palvelut">
-          Palvelut
+    <header className="navbar">
+      <div className="navbar-inner wrap">
+        <a className="navbar-brand" href="#top" onClick={close}>
+          <img src={crown} alt="" width="40" height="40" />
+          <span>Hoviteippari</span>
         </a>
-        <a className="navbar-btn" href="#tietoa">
-          Tietoa
-        </a>
-        <a className="navbar-btn" href="#">
-          Galleria
-        </a>
-        <a className="navbar-btn" href="#yhteys">
-          Ota yhteyttä
-        </a>
-      </div>
-      <div className="navbar-social">
-        <a
-          href="https://instagram.com/hoviteippari"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Instagram"
-        >
-          <FaInstagram size={32} />
-        </a>
-        <a
-          href="https://facebook.com/hoviteippari"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Facebook"
-        >
-          <FaFacebook size={32} />
-        </a>
-      </div>
 
-      {/* Mobile toggle button */}
-      <button
-        className="navbar-menu-toggle"
-        aria-label={open ? "Sulje valikko" : "Avaa valikko"}
-        onClick={toggle}
-      >
-        {open ? <FaTimes size={24} /> : <FaBars size={24} />}
-      </button>
+        <button
+          className="navbar-toggle"
+          aria-label={open ? "Sulje valikko" : "Avaa valikko"}
+          aria-expanded={open}
+          aria-controls="paavalikko"
+          onClick={() => setOpen((v) => !v)}
+        >
+          {open ? <CloseIcon size={24} /> : <MenuIcon size={24} />}
+        </button>
 
-      {/* Mobile dropdown menu */}
-      <div className={`mobile-menu ${open ? "open" : ""}`}>
-        <a className="navbar-btn" href="#palvelut" onClick={close}>
-          Palvelut
-        </a>
-        <a className="navbar-btn" href="#tietoa" onClick={close}>
-          Tietoa
-        </a>
-        <a className="navbar-btn" href="#" onClick={close}>
-          Galleria
-        </a>
-        <a className="navbar-btn" href="#yhteys" onClick={close}>
-          Ota yhteyttä
-        </a>
-        <div className="mobile-menu-social">
-          <a
-            href="https://instagram.com/hoviteippari"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Instagram"
-            onClick={close}
-          >
-            <FaInstagram size={28} />
+        <nav
+          id="paavalikko"
+          className={`navbar-links ${open ? "is-open" : ""}`}
+          aria-label="Päävalikko"
+        >
+          {links.map((l) => (
+            <a key={l.href} className="navbar-link" href={l.href} onClick={close}>
+              {l.label}
+            </a>
+          ))}
+          <a className="btn btn-small" href="#yhteys" onClick={close}>
+            Pyydä tarjous
           </a>
-          <a
-            href="https://facebook.com/hoviteippari"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Facebook"
-            onClick={close}
-          >
-            <FaFacebook size={28} />
-          </a>
-        </div>
+        </nav>
       </div>
-    </nav>
+    </header>
   );
 };
 

@@ -1,24 +1,26 @@
 import React from "react";
-import { FaPhoneAlt } from "react-icons/fa";
-import { MdEmail } from "react-icons/md";
 import "../stylesheets/footer.css";
+import crown from "../photos/crown.png";
+import { EMAIL, PHONE_DISPLAY, PHONE_HREF, INSTAGRAM, FACEBOOK } from "../site";
+import { InstagramIcon, FacebookIcon } from "./Icons";
 
 const Footer = () => {
   return (
-    <footer className="footer" role="contentinfo">
-      <div className="footer-inner">
-        <div className="footer-contact">
-          <a className="footer-link" href="tel:+358404840804">
-            <FaPhoneAlt className="footer-icon" aria-hidden />
-            <span>040 4840804</span>
-          </a>
-          <a className="footer-link" href="mailto:hoviteippari@gmail.com">
-            <MdEmail className="footer-icon" aria-hidden />
-            <span>hoviteippari@gmail.com</span>
-          </a>
-        </div>
-        <div className="footer-meta">
+    <footer className="footer">
+      <div className="footer-inner wrap">
+        <div className="footer-brand">
+          <img src={crown} alt="" width="32" height="32" />
           <span>© {new Date().getFullYear()} Hoviteippari</span>
+        </div>
+        <div className="footer-links">
+          <a href={PHONE_HREF}>{PHONE_DISPLAY}</a>
+          <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+          <a href={INSTAGRAM} target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+            <InstagramIcon size={22} />
+          </a>
+          <a href={FACEBOOK} target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+            <FacebookIcon size={22} />
+          </a>
         </div>
       </div>
     </footer>
