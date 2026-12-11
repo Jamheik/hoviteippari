@@ -14,7 +14,7 @@
 .hero-title {
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: clamp(2.9rem, 7.2vw, 5.75rem);
+  font-size: clamp(2.6rem, 6vw, 5rem);
   line-height: 0.94;
   text-transform: uppercase;
   letter-spacing: 0.005em;
@@ -23,7 +23,7 @@
 
 .hero-lead {
   margin-top: 20px;
-  max-width: 30ch;
+  max-width: 38ch;
   font-size: clamp(1.1rem, 1.6vw, 1.3rem);
   color: var(--muted);
 }

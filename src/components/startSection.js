@@ -1,6 +1,6 @@
 import React from "react";
 import "../stylesheets/startSection.css";
-import heroPhoto from "../photos/f1mercedes.jpg";
+import heroPhoto from "../photos/ralliauto.jpg";
 import { PHONE_DISPLAY, PHONE_HREF } from "../site";
 import { PhoneIcon } from "./Icons";
 
@@ -10,10 +10,12 @@ const StartSection = () => {
       <div className="hero-inner wrap">
         <div className="hero-text">
           <h1 id="hero-title" className="hero-title">
-            Teippaukset autoon, ikkunaan ja liiketilaan
+            Näkyvyyden ammattilainen Oulusta
           </h1>
           <p className="hero-lead">
-            Yhden miehen mainostalo yli 10 vuoden kokemuksella.
+            Ajoneuvoteippaukset, yritysilmeet, autonlasien tummennukset ja
+            ikkunakalvotukset Oulussa ja Pohjois-Pohjanmaalla – 16 vuoden
+            kokemuksella.
           </p>
           <div className="hero-actions">
             <a href="#yhteys" className="btn">
@@ -21,17 +23,17 @@ const StartSection = () => {
             </a>
             <a href={PHONE_HREF} className="hero-phone">
               <PhoneIcon size={18} />
-              {PHONE_DISPLAY}
+              Soita {PHONE_DISPLAY}
             </a>
           </div>
         </div>
         <img
           className="hero-photo"
           src={heroPhoto}
-          alt="Mersun kylkeen teipattu tähtikuviointi"
+          alt="Hoviteipparin teippaama punakeltavalkoinen ralliauto"
           width="1440"
           height="1080"
-          fetchpriority="high"
+          fetchPriority="high"
         />
       </div>
       <div className="hero-stripes" aria-hidden="true">

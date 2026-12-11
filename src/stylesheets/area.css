@@ -1,0 +1,7 @@
+.area {
+  padding-block: clamp(32px, 5vw, 56px) clamp(48px, 7vw, 88px);
+}
+
+.area-text {
+  max-width: 58ch;
+}

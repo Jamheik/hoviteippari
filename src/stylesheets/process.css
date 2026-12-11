@@ -1,0 +1,39 @@
+.process {
+  padding-block: clamp(32px, 5vw, 56px);
+}
+
+.process-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+  gap: 32px;
+}
+
+.process-step {
+  padding-top: 16px;
+  border-top: 4px solid var(--green);
+}
+
+.process-number {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 2.5rem;
+  line-height: 1;
+  color: var(--green);
+}
+
+.process-title {
+  margin-top: 10px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.5rem;
+  line-height: 1.1;
+}
+
+.process-text {
+  margin-top: 8px;
+  color: var(--muted);
+}

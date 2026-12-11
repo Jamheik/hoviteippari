@@ -1,7 +1,7 @@
 import React from "react";
 import "../stylesheets/footer.css";
 import crown from "../photos/crown.png";
-import { EMAIL, PHONE_DISPLAY, PHONE_HREF, INSTAGRAM, FACEBOOK } from "../site";
+import { EMAIL, BUSINESS_ID, PHONE_DISPLAY, PHONE_HREF, INSTAGRAM, FACEBOOK } from "../site";
 import { InstagramIcon, FacebookIcon } from "./Icons";
 
 const Footer = () => {
@@ -10,7 +10,7 @@ const Footer = () => {
       <div className="footer-inner wrap">
         <div className="footer-brand">
           <img src={crown} alt="" width="32" height="32" />
-          <span>© {new Date().getFullYear()} Hoviteippari</span>
+          <span>© {new Date().getFullYear()} Hoviteippari · Y-tunnus {BUSINESS_ID}</span>
         </div>
         <div className="footer-links">
           <a href={PHONE_HREF}>{PHONE_DISPLAY}</a>

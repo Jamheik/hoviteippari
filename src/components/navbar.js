@@ -5,12 +5,52 @@ import { MenuIcon, CloseIcon } from "./Icons";
 
 const links = [
   { href: "#palvelut", label: "Palvelut" },
-  { href: "#galleria", label: "Galleria" },
-  { href: "#tietoa", label: "Tietoa" },
+  { href: "#tekija", label: "Tekijä" },
+  { href: "#tyon-eteneminen", label: "Näin työ etenee" },
+  { href: "#galleria", label: "Referenssit" },
+];
+
+// Kaikki sivun osiot järjestyksessä, jotta korostus poistuu myös niiden
+// osioiden kohdalla, joilla ei ole omaa linkkiä.
+const SECTIONS = [
+  "palvelut",
+  "miksi",
+  "tekija",
+  "tyon-eteneminen",
+  "galleria",
+  "toiminta-alue",
+  "yhteys",
 ];
 
 const Navbar = () => {
   const [open, setOpen] = useState(false);
+  const [active, setActive] = useState("");
+
+  useEffect(() => {
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const line = window.innerHeight * 0.35;
+      let found = "";
+      SECTIONS.forEach((id) => {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= line) found = id;
+      });
+      setActive(found);
+    };
+    const onScroll = () => {
+      if (!frame) frame = window.requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, []);
+
   const close = () => setOpen(false);
 
   useEffect(() => {
@@ -44,7 +84,13 @@ const Navbar = () => {
           aria-label="Päävalikko"
         >
           {links.map((l) => (
-            <a key={l.href} className="navbar-link" href={l.href} onClick={close}>
+            <a
+              key={l.href}
+              className="navbar-link"
+              href={l.href}
+              aria-current={l.href === `#${active}` ? "location" : undefined}
+              onClick={close}
+            >
               {l.label}
             </a>
           ))}

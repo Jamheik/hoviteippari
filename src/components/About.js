@@ -4,20 +4,27 @@ import logo from "../photos/logo_full.png";
 
 const About = () => {
   return (
-    <section id="tietoa" className="about wrap" aria-labelledby="about-title">
+    <section id="tekija" className="about wrap" aria-labelledby="about-title">
       <div className="about-text">
         <h2 id="about-title" className="section-title">
-          Tietoa
+          Ville Heikkinen – teippaaja ja yrittäjä
         </h2>
         <p>
-          Hoviteippari on yhden miehen mainostalo, jossa käsityö, tarkkuus ja
-          hyvä fiilis kohtaavat. Teen ajoneuvo- ja ikkunateippauksia,
-          yritysilmeitä sekä pienempiä ja isompia projekteja joustavasti.
+          Hoviteipparin takana on Ville Heikkinen, jolla on teippausalalta
+          kokemusta 16 vuotta ja yrittäjänä 8 vuotta. Vuosien varrella Ville on
+          tehnyt teippauksia laidasta laitaan: yritysautoja, kuorma-autoja,
+          ralliautoja, auton värinvaihtoja sekä liiketilojen ikkuna- ja
+          julkisivupintoja.
         </p>
         <p>
-          Asioit alusta loppuun saman tekijän kanssa: se, jonka kanssa sovit
-          työstä, myös tekee sen. Kokemusta teippauksista on kertynyt yli 10
-          vuotta.
+          Kokemus näkyy lopputuloksessa. Ville tuntee materiaalit ja tietää,
+          miten ne käyttäytyvät eri pinnoilla ja olosuhteissa. Jokainen työ
+          tehdään ammattitaidolla ja viimeistellään huolella.
+        </p>
+        <p>
+          Hoviteippari on yhden miehen mainostalo. Asiakkaalle se tarkoittaa
+          sujuvaa yhteistyötä: sama ammattilainen on mukana ensimmäisestä
+          puhelusta valmiiseen työhön asti.
         </p>
       </div>
       <img

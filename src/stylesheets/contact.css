@@ -19,9 +19,14 @@
   max-width: 40ch;
 }
 
+.contact-name {
+  margin-top: 24px;
+  font-weight: 600;
+}
+
 .contact-list {
   list-style: none;
-  margin: 28px 0 0;
+  margin: 8px 0 0;
   padding: 0;
   display: grid;
   gap: 4px;

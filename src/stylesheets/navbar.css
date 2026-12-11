@@ -37,8 +37,10 @@
   text-decoration: none;
   padding: 8px 0;
   border-bottom: 2px solid transparent;
+  transition: border-color 0.2s ease, color 0.2s ease;
 }
-.navbar-link:hover {
+.navbar-link:hover,
+.navbar-link[aria-current] {
   border-bottom-color: var(--green);
 }
 
@@ -60,7 +62,10 @@
     display: inline-flex;
   }
   .navbar-links {
-    display: none;
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-12px);
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
     position: absolute;
     top: var(--nav-h);
     left: 0;
@@ -73,12 +78,18 @@
     border-bottom: 1px solid var(--line);
   }
   .navbar-links.is-open {
-    display: flex;
+    visibility: visible;
+    opacity: 1;
+    transform: none;
   }
   .navbar-link {
     padding: 14px 0;
     font-size: 1.15rem;
     border-bottom: 1px solid var(--line);
+  }
+  .navbar-link[aria-current] {
+    color: var(--green);
+    border-bottom-color: var(--line);
   }
   .navbar-links .btn {
     margin-top: 20px;

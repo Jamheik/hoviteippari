@@ -1,0 +1,9 @@
+.intro {
+  padding-block: 0 clamp(32px, 5vw, 56px);
+}
+
+.intro-text {
+  max-width: 46ch;
+  font-size: clamp(1.25rem, 2.2vw, 1.6rem);
+  line-height: 1.45;
+}

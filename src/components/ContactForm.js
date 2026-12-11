@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import "../stylesheets/contact.css";
 import {
   EMAIL,
+  BUSINESS_ID,
   PHONE_DISPLAY,
   PHONE_HREF,
   INSTAGRAM,
@@ -47,9 +48,10 @@ const ContactForm = () => {
             Pyydä tarjous
           </h2>
           <p className="contact-lead">
-            Kerro, mitä haluat teipata. Kuva kohteesta ja arvio mitoista
-            nopeuttavat tarjouksen tekemistä.
+            Kerro kohteestasi, niin palaamme asiaan nopeasti.
           </p>
+          <p className="contact-name">Hoviteippari – Ville Heikkinen</p>
+          <p>Y-tunnus {BUSINESS_ID}</p>
           <ul className="contact-list">
             <li>
               <a href={PHONE_HREF}>
@@ -62,13 +64,13 @@ const ContactForm = () => {
               </a>
             </li>
             <li>
-              <a href={INSTAGRAM} target="_blank" rel="noopener noreferrer">
-                <InstagramIcon /> Instagram
+              <a href={INSTAGRAM} target="_blank" rel="noopener noreferrer" aria-label="Instagram: @hoviteippari">
+                <InstagramIcon /> @hoviteippari
               </a>
             </li>
             <li>
-              <a href={FACEBOOK} target="_blank" rel="noopener noreferrer">
-                <FacebookIcon /> Facebook
+              <a href={FACEBOOK} target="_blank" rel="noopener noreferrer" aria-label="Facebook: Hoviteippari">
+                <FacebookIcon /> Hoviteippari
               </a>
             </li>
           </ul>
@@ -103,7 +105,7 @@ const ContactForm = () => {
           </div>
 
           <div className="field field-wide">
-            <label htmlFor="topic">Mitä teipataan?</label>
+            <label htmlFor="topic">Mitä palvelua tarvitset?</label>
             <select id="topic" name="topic" value={form.topic} onChange={onChange}>
               {SERVICES.map((s) => (
                 <option key={s.title}>{s.title}</option>
