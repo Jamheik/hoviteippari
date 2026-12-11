@@ -1,6 +1,6 @@
 {
   "files": {
-    "main.css": "./static/css/main.632ae8ea.css",
+    "main.css": "./static/css/main.957c8c2f.css",
     "main.js": "./static/js/main.1b29a6e0.js",
     "static/media/kauto.jpg": "./static/media/kauto.73fd6ec24bc85191ecc5.jpg",
     "static/media/ralliauto.jpg": "./static/media/ralliauto.a5e9616327294ae223d5.jpg",
@@ -12,11 +12,11 @@
     "static/media/logo_full.png": "./static/media/logo_full.6e0555d02f23657b13b4.png",
     "static/media/crown.png": "./static/media/crown.a6da948626ba94cd3451.png",
     "index.html": "./index.html",
-    "main.632ae8ea.css.map": "./static/css/main.632ae8ea.css.map",
+    "main.957c8c2f.css.map": "./static/css/main.957c8c2f.css.map",
     "main.1b29a6e0.js.map": "./static/js/main.1b29a6e0.js.map"
   },
   "entrypoints": [
-    "static/css/main.632ae8ea.css",
+    "static/css/main.957c8c2f.css",
     "static/js/main.1b29a6e0.js"
   ]
 }
