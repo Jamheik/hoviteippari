@@ -1,18 +1,22 @@
 {
   "files": {
-    "main.css": "./static/css/main.e7409935.css",
-    "main.js": "./static/js/main.52950bc3.js",
+    "main.css": "./static/css/main.632ae8ea.css",
+    "main.js": "./static/js/main.1b29a6e0.js",
     "static/media/kauto.jpg": "./static/media/kauto.73fd6ec24bc85191ecc5.jpg",
+    "static/media/ralliauto.jpg": "./static/media/ralliauto.a5e9616327294ae223d5.jpg",
     "static/media/car.jpg": "./static/media/car.1f17520ee4c622e16d23.jpg",
-    "static/media/logo_no_bg.png": "./static/media/logo_no_bg.89e060038161c8b19d27.png",
+    "static/media/f1mercedes.jpg": "./static/media/f1mercedes.2f0dc79afc18e10319e2.jpg",
+    "static/media/kuorma-auto.jpg": "./static/media/kuorma-auto.3ba01f309d562249de8f.jpg",
     "static/media/house.jpg": "./static/media/house.db85eb89c07963ade738.jpg",
     "static/media/car2.jpg": "./static/media/car2.76c9bedcbb2d8c85e3f4.jpg",
+    "static/media/logo_full.png": "./static/media/logo_full.6e0555d02f23657b13b4.png",
+    "static/media/crown.png": "./static/media/crown.a6da948626ba94cd3451.png",
     "index.html": "./index.html",
-    "main.e7409935.css.map": "./static/css/main.e7409935.css.map",
-    "main.52950bc3.js.map": "./static/js/main.52950bc3.js.map"
+    "main.632ae8ea.css.map": "./static/css/main.632ae8ea.css.map",
+    "main.1b29a6e0.js.map": "./static/js/main.1b29a6e0.js.map"
   },
   "entrypoints": [
-    "static/css/main.e7409935.css",
-    "static/js/main.52950bc3.js"
+    "static/css/main.632ae8ea.css",
+    "static/js/main.1b29a6e0.js"
   ]
 }
