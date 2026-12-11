@@ -16,11 +16,6 @@
   border-top: 1px solid var(--line);
 }
 
-/* Pääpalvelu koko rivin leveydelle, loput neljä kahteen palstaan */
-.service:first-child {
-  grid-column: 1 / -1;
-}
-
 .service-title {
   font-family: var(--font-display);
   font-weight: 600;
